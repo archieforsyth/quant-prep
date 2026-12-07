@@ -4,6 +4,8 @@ Created on Mon Dec  7 12:20:14 2026
 
 @author: User
 """
+import math
+import numpy as np
 
 def portfolio_return(weights, returns):
     """Weighted return of a portfolio.
@@ -36,6 +38,7 @@ def max_drawdown(prices):
             # new worst fall
     return worst
 
+
 def average_drawdown(prices):
     peak = prices[0]
     total = 0.0
@@ -43,3 +46,13 @@ def average_drawdown(prices):
         peak = max(peak, price)
         total += (price - peak)/peak
     return total/len(prices)
+
+
+def volatility(prices, periods_per_year):
+    """Annualised volatility from a list of prices (daily by default)."""
+    if len(prices) < 3:
+        raise ValueError("need at least 3 prices")
+    log_returns = np.diff(np.log(prices))
+    #array of differences of log of prices, i.e. daily return
+    return np.std(log_returns, ddof=1) * np.sqrt(periods_per_year)
+    #ddof=1 ensures division by n-1, not n
