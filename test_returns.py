@@ -45,4 +45,4 @@ def test_drawdown_empty():
 def test_volatility_constant_growth_is_zero():
     # prices growing by exactly 1% a day have identical returns, so zero spread
     prices = [100 * 1.01 ** i for i in range(10)]
-    assert volatility(prices) == pytest.approx(0, abs=1e-9)
+    assert volatility(prices, 252) == pytest.approx(0, abs=1e-9)
