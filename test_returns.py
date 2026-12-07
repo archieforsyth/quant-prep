@@ -11,7 +11,7 @@ from returns import portfolio_return, max_drawdown
 # test portfolio_return
 
 def test_base_case():
-    assert portfolio_return([0.6, 0.4], [0.05, -0.02]) == pytest.approx(0.03)
+    assert portfolio_return([0.6, 0.4], [0.05, -0.02]) == pytest.approx(0.022)
 
 def test_single_asset():
     assert portfolio_return([1.0], [0.07]) == pytest.approx(0.07)
