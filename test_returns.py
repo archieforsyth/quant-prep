@@ -6,7 +6,7 @@ Created on Mon Dec  7 12:30:21 2026
 """
 
 import pytest
-from returns import portfolio_return, max_drawdown
+from returns import portfolio_return, max_drawdown, volatility
 
 # test portfolio_return
 
